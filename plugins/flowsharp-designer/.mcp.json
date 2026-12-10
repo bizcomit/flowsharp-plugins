@@ -1,0 +1,9 @@
+{
+  "flowsharp": {
+    "type": "http",
+    "url": "${user_config.flowsharp_base_url}/api/v1/mcp",
+    "headers": {
+      "x-api-key": "${user_config.flowsharp_mcp_key}"
+    }
+  }
+}

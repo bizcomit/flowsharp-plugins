@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "scope": "Metodo del plugin, non un adapter di runtime",
+  "forbiddenFallbackTools": [
+    "ai_generate_flow",
+    "create_flow",
+    "import_solution"
+  ],
+  "errors": {
+    "DESIGN_CONTRACT_MISMATCH": {
+      "action": "stop_contract",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_CONTRACT_SECTION_UNKNOWN": {
+      "action": "choose_section",
+      "nextTools": [
+        "get_design_contract"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_CONTRACT_SECTION_TOO_LARGE": {
+      "action": "reduce_page",
+      "nextTools": [
+        "get_design_contract"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_TOOL_UNAVAILABLE_ON_TRANSPORT": {
+      "action": "declare_limit",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "TOOL_NOT_ALLOWED": {
+      "action": "request_permission",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_NOT_FOUND": {
+      "action": "ask_identifier",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_SCOPE_RESTRICTED": {
+      "action": "request_permission",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "CATEGORY_ACL_DENIED": {
+      "action": "request_permission",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_IS_SYSTEM": {
+      "action": "stop_system_flow",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "AGENT_POLICY_UNAVAILABLE": {
+      "action": "wait_policy",
+      "nextTools": [
+        "get_design_context",
+        "preview_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "INVALID_ARGUMENT": {
+      "action": "repair_arguments",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_DOCUMENT_TOO_LARGE": {
+      "action": "split_patch",
+      "nextTools": [
+        "get_flow_design",
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_NOT_SAVEABLE": {
+      "action": "bounded_repair",
+      "nextTools": [
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_FIELD_NOT_PERSISTED": {
+      "action": "declare_field_limit",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_FIELD_DEDICATED_WRITER": {
+      "action": "declare_field_limit",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_NAME_INVALID": {
+      "action": "repair_name",
+      "nextTools": [
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_NOT_DRAFT": {
+      "action": "explicit_fork",
+      "nextTools": [
+        "preview_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "FLOW_DRAFT_ALREADY_EXISTS": {
+      "action": "read_existing_draft",
+      "nextTools": [
+        "get_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "PLAN_NOT_FOUND": {
+      "action": "refresh_preview",
+      "nextTools": [
+        "preview_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "PLAN_EXPIRED": {
+      "action": "refresh_preview",
+      "nextTools": [
+        "preview_flow_design"
+      ],
+      "newDiffRequired": true,
+      "reconfirmChangedPlan": true
+    },
+    "PLAN_HASH_MISMATCH": {
+      "action": "use_exact_hash",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "PLAN_ALREADY_APPLIED": {
+      "action": "recover_result",
+      "nextTools": [
+        "get_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "REQUEST_ID_REUSED": {
+      "action": "new_request_id",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "REVISION_CONFLICT": {
+      "action": "rebase_proposal",
+      "nextTools": [
+        "get_flow_design",
+        "validate_flow_design",
+        "preview_flow_design"
+      ],
+      "newDiffRequired": true,
+      "reconfirmChangedPlan": true
+    },
+    "AI_POLICY_CHANGED": {
+      "action": "refresh_policy",
+      "nextTools": [
+        "get_design_context",
+        "validate_flow_design",
+        "preview_flow_design"
+      ],
+      "newDiffRequired": true,
+      "reconfirmChangedPlan": true
+    },
+    "PLAN_LIMIT_REACHED": {
+      "action": "wait_expiry",
+      "nextTools": [
+        "cancel_design_plan",
+        "list_design_plans"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "TEMPLATE_SECRET_VARIABLE_UNSUPPORTED": {
+      "action": "repair_writer_value",
+      "nextTools": [
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "SCHEDULED_EVENT_REQUIRES_SCHEDULE": {
+      "action": "add_schedule_block",
+      "nextTools": [
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "SCHEDULE_FIELD_NOT_ALLOWED_IN_DESIGN": {
+      "action": "drop_schedule_field",
+      "nextTools": [
+        "validate_flow_design"
+      ],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "DESIGN_VALIDATION_RATE_LIMITED": {
+      "action": "wait_rate_limit",
+      "nextTools": [],
+      "newDiffRequired": false,
+      "reconfirmChangedPlan": false
+    },
+    "PLAN_UNREADABLE": {
+      "action": "refresh_preview",
+      "nextTools": [
+        "preview_flow_design"
+      ],
+      "newDiffRequired": true,
+      "reconfirmChangedPlan": true
+    }
+  }
+}

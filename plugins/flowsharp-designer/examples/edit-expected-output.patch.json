@@ -1,0 +1,12 @@
+{
+  "_note": "Patch tipizzata per cambiare solo gli output attesi. Sostituire STATUS_ID e TASK_ID con gli id letti da get_flow_design; il file va inviato come `operations`.",
+  "operations": [
+    {
+      "op": "set_task_config",
+      "statusId": "<STATUS_ID>",
+      "taskId": "<TASK_ID>",
+      "key": "expectedOutput",
+      "value": "Verbale di verifica firmato e archiviato."
+    }
+  ]
+}

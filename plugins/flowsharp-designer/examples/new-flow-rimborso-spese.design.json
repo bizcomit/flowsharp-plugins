@@ -1,0 +1,152 @@
+{
+  "name": "Rimborso spese (esempio sintetico)",
+  "code": "rimborso_spese_esempio",
+  "statuses": [
+    {
+      "id": "28500000-0000-4000-8000-000000001001",
+      "name": "Richiesta",
+      "code": "richiesta",
+      "type": "Human",
+      "sortOrder": 0,
+      "isInitial": true,
+      "isFinal": false,
+      "allowedTransitions": [
+        "28500000-0000-4000-8000-000000001002"
+      ],
+      "tasks": [
+        {
+          "id": "28500000-0000-4000-8000-000000001011",
+          "executionOrder": 0,
+          "type": "Manual",
+          "description": "Raccogliere giustificativi e importi",
+          "code": "raccolta",
+          "isBlocking": true,
+          "config": {
+            "instructions": "Allegare i giustificativi e indicare importo e motivo della spesa.",
+            "expectedOutput": "Richiesta completa di giustificativi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "28500000-0000-4000-8000-000000001002",
+      "name": "Verifica amministrativa",
+      "code": "verifica",
+      "type": "Human",
+      "sortOrder": 1,
+      "isInitial": false,
+      "isFinal": false,
+      "allowedTransitions": [
+        "28500000-0000-4000-8000-000000001004",
+        "28500000-0000-4000-8000-000000001003"
+      ],
+      "tasks": [
+        {
+          "id": "28500000-0000-4000-8000-000000001012",
+          "executionOrder": 0,
+          "type": "Manual",
+          "description": "Verificare la richiesta",
+          "code": "verifica_richiesta",
+          "isBlocking": true,
+          "config": {
+            "instructions": "Controllare importi, giustificativi e coerenza con la politica spese.",
+            "expectedOutput": "Esito della verifica disponibile."
+          },
+          "requireOutcome": true,
+          "outcomeChoices": [
+            "approvato",
+            "correggere"
+          ]
+        }
+      ],
+      "evals": [
+        {
+          "id": "28500000-0000-4000-8000-000000001021",
+          "targetStatusId": "28500000-0000-4000-8000-000000001003",
+          "priority": 0,
+          "isDefault": false,
+          "condition": {
+            "all": [
+              {
+                "field": "_tasks.verifica_richiesta.outcome",
+                "operator": "equals",
+                "value": "correggere"
+              }
+            ]
+          }
+        },
+        {
+          "id": "28500000-0000-4000-8000-000000001022",
+          "targetStatusId": "28500000-0000-4000-8000-000000001004",
+          "priority": 1,
+          "isDefault": true,
+          "condition": {
+            "all": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "28500000-0000-4000-8000-000000001003",
+      "name": "Correzione",
+      "code": "correzione",
+      "type": "Human",
+      "sortOrder": 2,
+      "isInitial": false,
+      "isFinal": false,
+      "allowedTransitions": [
+        "28500000-0000-4000-8000-000000001002"
+      ],
+      "tasks": [
+        {
+          "id": "28500000-0000-4000-8000-000000001013",
+          "executionOrder": 0,
+          "type": "Manual",
+          "description": "Correggere la richiesta",
+          "code": "correggi",
+          "isBlocking": true,
+          "config": {
+            "instructions": "Integrare o correggere ciò che l'amministrazione ha segnalato.",
+            "expectedOutput": "Richiesta corretta e reinviata."
+          }
+        }
+      ]
+    },
+    {
+      "id": "28500000-0000-4000-8000-000000001004",
+      "name": "Registrazione contabile",
+      "code": "registrazione",
+      "type": "Human",
+      "sortOrder": 3,
+      "isInitial": false,
+      "isFinal": false,
+      "allowedTransitions": [
+        "28500000-0000-4000-8000-000000001005"
+      ],
+      "tasks": [
+        {
+          "id": "28500000-0000-4000-8000-000000001014",
+          "executionOrder": 0,
+          "type": "Manual",
+          "description": "Registrare il rimborso nel gestionale (lavoro manuale: nessun connettore disponibile)",
+          "code": "registra",
+          "isBlocking": true,
+          "config": {
+            "instructions": "Registrare a mano il rimborso nel gestionale contabile e annotare il riferimento.",
+            "expectedOutput": "Riferimento di registrazione annotato."
+          }
+        }
+      ]
+    },
+    {
+      "id": "28500000-0000-4000-8000-000000001005",
+      "name": "Completata",
+      "code": "completata",
+      "type": "Human",
+      "sortOrder": 4,
+      "isInitial": false,
+      "isFinal": true,
+      "tasks": []
+    }
+  ]
+}

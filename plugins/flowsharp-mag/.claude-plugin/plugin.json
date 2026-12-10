@@ -1,0 +1,26 @@
+{
+  "name": "flowsharp-mag",
+  "description": "Metodo M.A.G. di FlowSharp: conduci brief, Measure, Automate e Grow con evidenze e oggetti verificabili.",
+  "version": "0.2.0",
+  "homepage": "https://flowsharp.io",
+  "privacyPolicyUrl": "https://flowsharp.io/privacy",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "BizCom.IT S.r.l."
+  },
+  "userConfig": {
+    "flowsharp_base_url": {
+      "type": "string",
+      "title": "Indirizzo di FlowSharp",
+      "description": "L'indirizzo della tua installazione FlowSharp, per esempio https://example.com, senza la barra finale.",
+      "required": true
+    },
+    "flowsharp_mcp_key": {
+      "type": "string",
+      "title": "Chiave MCP di FlowSharp",
+      "description": "La chiave MCP della tua organizzazione, che trovi nelle impostazioni di FlowSharp. Resta nell'archivio sicuro del tuo computer.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

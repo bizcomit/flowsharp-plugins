@@ -1,0 +1,197 @@
+{
+  "forbiddenFallbackTools": [
+    "ai_generate_flow",
+    "create_flow",
+    "import_solution",
+    "transition_item"
+  ],
+  "errors": {
+    "REQUEST_ID_REUSED": {
+      "action": "reread_and_ask",
+      "nextTools": [
+        "get_initiative",
+        "list_process_baselines",
+        "list_flow_kpis",
+        "list_library"
+      ]
+    },
+    "REQUEST_IN_PROGRESS": {
+      "action": "retry_same_request",
+      "nextTools": []
+    },
+    "FEATURE_NOT_LICENSED": {
+      "action": "write_local_proposal",
+      "nextTools": []
+    },
+    "INSUFFICIENT_ROLE": {
+      "action": "write_local_proposal",
+      "nextTools": []
+    },
+    "TOOL_NOT_ALLOWED": {
+      "action": "write_local_proposal",
+      "nextTools": []
+    },
+    "TOOL_NOT_AVAILABLE_FOR_FLOW_SCOPED_KEY": {
+      "action": "write_local_proposal",
+      "nextTools": []
+    },
+    "MAP_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "FLOW_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "AUTOMATION_TASK_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "DOCUMENT_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "LIBRARY_FOLDER_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "ORGANIZATION_NOT_FOUND": {
+      "action": "stop_and_check_identity",
+      "nextTools": [
+        "get_organization"
+      ]
+    },
+    "FLOW_NOT_DRAFT": {
+      "action": "designer_new_draft",
+      "nextTools": [
+        "get_flow"
+      ]
+    },
+    "CATEGORY_ACL_DENIED": {
+      "action": "ask_authorized_role",
+      "nextTools": []
+    },
+    "BASELINE_NOT_DRAFT": {
+      "action": "review_baseline",
+      "nextTools": [
+        "list_process_baselines",
+        "get_process_map_health"
+      ]
+    },
+    "BASELINE_STALE": {
+      "action": "review_baseline",
+      "nextTools": [
+        "list_process_baselines",
+        "get_process_map_health"
+      ]
+    },
+    "INVALID_OVERRIDE": {
+      "action": "review_baseline",
+      "nextTools": [
+        "list_process_baselines",
+        "get_process_map_health"
+      ]
+    },
+    "AUTOMATION_TRANSITION_NOT_ALLOWED": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "AUTOMATION_VERIFY_REQUIRED": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "AUTOMATION_TASK_STATUS_CHANGED": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "AUTOMATION_TASK_NO_GOVERNING_ITEM": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "TASK_NOT_LIVE": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "TASK_ALREADY_VERIFIED": {
+      "action": "review_initiative",
+      "nextTools": [
+        "get_initiative"
+      ]
+    },
+    "DECLARED_SAVING_REQUIRED": {
+      "action": "ask_declared_measure",
+      "nextTools": []
+    },
+    "KPI_KEY_EXISTS": {
+      "action": "reuse_or_ask",
+      "nextTools": [
+        "list_flow_kpis"
+      ]
+    },
+    "MAG_PROJECTS_FOLDER_NAME_TAKEN": {
+      "action": "keep_local_and_ask",
+      "nextTools": []
+    },
+    "LIBRARY_SYSTEM_FOLDER_LOCKED": {
+      "action": "keep_local_and_ask",
+      "nextTools": []
+    },
+    "MAG_PROJECTS_SCOPE_REQUIRED": {
+      "action": "keep_local_and_ask",
+      "nextTools": []
+    },
+    "LIBRARY_UPLOAD_TOO_LARGE": {
+      "action": "split_or_keep_local",
+      "nextTools": []
+    },
+    "LIBRARY_SLUG_TAKEN": {
+      "action": "check_document_identity",
+      "nextTools": [
+        "list_library"
+      ]
+    },
+    "DOCUMENT_TYPE_NOT_ALLOWED": {
+      "action": "correct_input_with_confirmation",
+      "nextTools": []
+    },
+    "INVALID_ARGUMENT": {
+      "action": "correct_input_with_confirmation",
+      "nextTools": []
+    },
+    "DOCUMENT_SCAN_PENDING": {
+      "action": "wait_for_scan",
+      "nextTools": []
+    },
+    "STORAGE_QUOTA_EXCEEDED": {
+      "action": "keep_local_and_notify_admin",
+      "nextTools": []
+    },
+    "KPI_INVALID": {
+      "action": "kpi_configuration_proposal",
+      "nextTools": [
+        "get_flow_kpi_context",
+        "list_flow_kpis"
+      ]
+    }
+  }
+}

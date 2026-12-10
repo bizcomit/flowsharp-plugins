@@ -1,0 +1,1015 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "resources": {
+    "connectorId": "28500000-0000-4000-8000-000000000900",
+    "providerId": "28500000-0000-4000-8000-000000000901",
+    "childFlowId": "28500000-0000-4000-8000-000000000902",
+    "eventDefId": "28500000-0000-4000-8000-000000000903",
+    "systemOneProviderId": "28500000-0000-4000-8000-000000000904"
+  },
+  "examples": [
+    {
+      "id": "manual",
+      "design": {
+        "name": "manual",
+        "code": "manual",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare i dati sintetici.",
+                  "expectedOutput": "Controllo registrato."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "approval_with_return",
+      "design": {
+        "name": "approval",
+        "code": "approval",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002",
+              "28500000-0000-4000-8000-000000000003"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Verificare la richiesta.",
+                  "expectedOutput": "Esito della verifica disponibile."
+                },
+                "requireOutcome": true,
+                "outcomeChoices": [
+                  "approvato",
+                  "correggere"
+                ]
+              }
+            ],
+            "evals": [
+              {
+                "id": "28500000-0000-4000-8000-000000000021",
+                "targetStatusId": "28500000-0000-4000-8000-000000000003",
+                "priority": 0,
+                "isDefault": false,
+                "condition": {
+                  "all": [
+                    {
+                      "field": "_tasks.attivita.outcome",
+                      "operator": "equals",
+                      "value": "correggere"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "28500000-0000-4000-8000-000000000022",
+                "targetStatusId": "28500000-0000-4000-8000-000000000002",
+                "priority": 1,
+                "isDefault": true,
+                "condition": {
+                  "all": []
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000003",
+            "name": "Correzione",
+            "code": "correzione",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000001"
+            ],
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "script",
+      "design": {
+        "name": "script",
+        "code": "script",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Auto",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "script",
+                  "script": "const total = item.data.lines.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0); await setData('billingTotal', total);",
+                  "allowedCapabilities": [
+                    "setData"
+                  ],
+                  "expectedOutput": "Totale scritto in billingTotal."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      },
+      "sandbox": {
+        "input": {
+          "lines": [
+            {
+              "quantity": 2,
+              "unitPrice": 12.5
+            },
+            {
+              "quantity": 3,
+              "unitPrice": 4
+            }
+          ]
+        },
+        "expectedPatch": {
+          "billingTotal": 37
+        }
+      }
+    },
+    {
+      "id": "webhook",
+      "design": {
+        "name": "webhook",
+        "code": "webhook",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Webhook",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "connectorId": "28500000-0000-4000-8000-000000000900",
+                  "bodyTemplate": "{\"total\": {{item.data.billingTotal}}}",
+                  "responseMode": "merge",
+                  "expectedOutput": "Riferimento di trasferimento confermato."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai_task",
+      "design": {
+        "name": "ai_task",
+        "code": "ai_task",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "AI",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "llm",
+                  "providerId": "28500000-0000-4000-8000-000000000901",
+                  "systemPrompt": "Restituire una sintesi dei dati sintetici.",
+                  "userPromptTemplate": "{{json item.data}}",
+                  "outputMode": "field",
+                  "outputField": "summary",
+                  "expectedOutput": "Sintesi disponibile."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai_state",
+      "design": {
+        "name": "ai_state",
+        "code": "ai_state",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "AI",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare i dati sintetici.",
+                  "expectedOutput": "Controllo registrato."
+                }
+              }
+            ],
+            "aiConfig": {
+              "providerId": "28500000-0000-4000-8000-000000000901",
+              "systemPrompt": "Valutare soltanto il caso sintetico.",
+              "userPromptTemplate": "{{json item.data}}",
+              "outputField": "stateSummary"
+            },
+            "evals": [
+              {
+                "id": "28500000-0000-4000-8000-000000000021",
+                "targetStatusId": "28500000-0000-4000-8000-000000000002",
+                "priority": 0,
+                "isDefault": true,
+                "condition": {
+                  "all": []
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "system_one",
+      "design": {
+        "name": "system_one",
+        "code": "system_one",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "AI",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "systemOne",
+                  "stateTemplate": "Esito sintetico: {{item.data.check}}",
+                  "questions": [
+                    {
+                      "id": "conforme",
+                      "type": "noul",
+                      "instructions": "Il controllo risulta conforme?",
+                      "criteria": {
+                        "true": "Conforme",
+                        "false": "Non conforme"
+                      },
+                      "thresholds": {
+                        "trueAbove": 0.8,
+                        "falseBelow": 0.2
+                      },
+                      "output": {
+                        "field": "conforme",
+                        "probabilityField": "probability"
+                      }
+                    }
+                  ],
+                  "providerId": "28500000-0000-4000-8000-000000000904"
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay",
+      "design": {
+        "name": "delay",
+        "code": "delay",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Auto",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "delay",
+                  "delay": "5m",
+                  "expectedOutput": "Attesa terminata."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spawn",
+      "design": {
+        "name": "spawn",
+        "code": "spawn",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Auto",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "spawn",
+                  "flowDefId": "28500000-0000-4000-8000-000000000902",
+                  "childData": {
+                    "customer": "{{item.data.customer}}"
+                  },
+                  "inheritParentData": false,
+                  "expectedOutput": "Sottoprocesso disponibile."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "event",
+      "design": {
+        "name": "event",
+        "code": "event",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Event",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "eventName": "contract.completed",
+                  "payloadTemplate": "{\"source\":\"contract\"}",
+                  "expectedOutput": "Evento registrato."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "manual_ask",
+      "design": {
+        "name": "ask",
+        "code": "ask",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "ask",
+                  "askFields": [
+                    {
+                      "key": "contactEmail",
+                      "optional": false,
+                      "prompt": "Indicare un recapito sintetico."
+                    }
+                  ],
+                  "confirmRequired": true,
+                  "skippable": false
+                }
+              }
+            ],
+            "formSchema": {
+              "type": "object",
+              "properties": {
+                "contactEmail": {
+                  "type": "string",
+                  "format": "email"
+                }
+              }
+            }
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "billing",
+      "design": {
+        "name": "billing",
+        "code": "billing",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000003"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Auto",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "mode": "script",
+                  "script": "const total = item.data.lines.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0); await setData('billingTotal', total);",
+                  "allowedCapabilities": [
+                    "setData"
+                  ],
+                  "expectedOutput": "Totale verificabile."
+                }
+              }
+            ],
+            "sequentialTasks": true
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000003",
+            "name": "Verifica amministrativa",
+            "code": "verifica_amministrativa",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000004",
+              "28500000-0000-4000-8000-000000000001"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000012",
+                "executionOrder": 0,
+                "type": "Manual",
+                "code": "verifica",
+                "description": "Verifica amministrativa",
+                "isBlocking": true,
+                "requireOutcome": true,
+                "outcomeChoices": [
+                  "approvato",
+                  "correggere"
+                ],
+                "config": {
+                  "instructions": "Verificare totale, cliente e periodo.",
+                  "expectedOutput": "Autorizzazione amministrativa registrata."
+                }
+              }
+            ],
+            "evals": [
+              {
+                "id": "28500000-0000-4000-8000-000000000021",
+                "targetStatusId": "28500000-0000-4000-8000-000000000004",
+                "priority": 0,
+                "isDefault": false,
+                "condition": {
+                  "all": [
+                    {
+                      "field": "_tasks.verifica.outcome",
+                      "operator": "equals",
+                      "value": "approvato"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "28500000-0000-4000-8000-000000000022",
+                "targetStatusId": "28500000-0000-4000-8000-000000000001",
+                "priority": 1,
+                "isDefault": true,
+                "condition": {
+                  "all": []
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000004",
+            "name": "Trasferimento",
+            "code": "trasferimento",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000013",
+                "executionOrder": 0,
+                "type": "Webhook",
+                "code": "trasferimento",
+                "description": "Trasferire il documento verificato",
+                "isBlocking": true,
+                "config": {
+                  "connectorId": "28500000-0000-4000-8000-000000000900",
+                  "bodyTemplate": "{\"total\": {{item.data.billingTotal}}}",
+                  "expectedOutput": "Riferimento del gestionale confermato."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "sandbox": {
+        "input": {
+          "lines": [
+            {
+              "quantity": 2,
+              "unitPrice": 12.5
+            },
+            {
+              "quantity": 3,
+              "unitPrice": 4
+            }
+          ]
+        },
+        "expectedPatch": {
+          "billingTotal": 37
+        }
+      }
+    },
+    {
+      "id": "output_only",
+      "design": {
+        "name": "output_only",
+        "code": "output_only",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare i dati sintetici.",
+                  "expectedOutput": "Esito del controllo disponibile e verificato."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      },
+      "before": {
+        "name": "output_only",
+        "code": "output_only",
+        "statuses": [
+          {
+            "id": "28500000-0000-4000-8000-000000000001",
+            "name": "Lavorazione",
+            "code": "lavorazione",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "allowedTransitions": [
+              "28500000-0000-4000-8000-000000000002"
+            ],
+            "tasks": [
+              {
+                "id": "28500000-0000-4000-8000-000000000011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Attività sintetica",
+                "code": "attivita",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare i dati sintetici.",
+                  "expectedOutput": "Controllo registrato."
+                }
+              }
+            ]
+          },
+          {
+            "id": "28500000-0000-4000-8000-000000000002",
+            "name": "Completata",
+            "code": "completata",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "tasks": []
+          }
+        ]
+      },
+      "writablePaths": [
+        "/statuses/0/tasks/0/config/expectedOutput"
+      ]
+    },
+    {
+      "id": "loop_single_phase",
+      "design": {
+        "name": "Loop su una sola fase sintetica",
+        "code": "loop_single_phase",
+        "statuses": [
+          {
+            "id": "20400000-0000-4000-8000-000000003001",
+            "name": "Controllo",
+            "code": "controllo",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": true,
+            "isLoop": true,
+            "sortOrder": 0,
+            "allowedTransitions": [],
+            "loopConfig": {
+              "collection": {
+                "source": "path",
+                "path": "documenti"
+              }
+            },
+            "outcomeTemplate": "{{iteration.element.esito}}",
+            "outcomeDescriptionTemplate": "Documento {{iteration.element.codice}}",
+            "tasks": [
+              {
+                "id": "20400000-0000-4000-8000-000000003011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Verifica {{iteration.element.codice}}",
+                "code": "verifica",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare il documento sintetico.",
+                  "expectedOutput": "Controllo registrato."
+                },
+                "outcomeChoices": [
+                  "approvato",
+                  "respinto"
+                ]
+              }
+            ],
+            "evals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_early_exit",
+      "design": {
+        "name": "Controllo documenti Loop sintetico",
+        "code": "loop_early_exit",
+        "statuses": [
+          {
+            "id": "20400000-0000-4000-8000-000000004001",
+            "name": "Controllo documenti",
+            "code": "controllo",
+            "type": "Human",
+            "isInitial": true,
+            "isFinal": false,
+            "isLoop": true,
+            "sortOrder": 0,
+            "allowedTransitions": [
+              "20400000-0000-4000-8000-000000004002"
+            ],
+            "loopConfig": {
+              "collection": {
+                "source": "path",
+                "path": "documenti"
+              },
+              "mode": "parallel",
+              "maxConcurrency": 3
+            },
+            "tasks": [
+              {
+                "id": "20400000-0000-4000-8000-000000004011",
+                "executionOrder": 0,
+                "type": "Manual",
+                "description": "Verifica {{iteration.element.codice}}",
+                "code": "verifica",
+                "isBlocking": true,
+                "config": {
+                  "instructions": "Controllare il documento sintetico.",
+                  "expectedOutput": "Controllo registrato."
+                },
+                "outcomeChoices": [
+                  "approvato",
+                  "respinto"
+                ]
+              }
+            ],
+            "evals": [
+              {
+                "id": "20400000-0000-4000-8000-000000004021",
+                "targetStatusId": "20400000-0000-4000-8000-000000004002",
+                "priority": 0,
+                "isDefault": false,
+                "duringLoop": true,
+                "evalMode": "json",
+                "condition": {
+                  "all": [
+                    {
+                      "field": "_loops.controllo.summary.elementsByOutcome.verifica.approvato",
+                      "operator": "greaterThanOrEqual",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "20400000-0000-4000-8000-000000004002",
+            "name": "Conclusa",
+            "code": "conclusa",
+            "type": "Human",
+            "isInitial": false,
+            "isFinal": true,
+            "sortOrder": 1,
+            "allowedTransitions": [],
+            "tasks": [],
+            "evals": []
+          }
+        ]
+      }
+    }
+  ],
+  "portable": {
+    "format": "flowsharp.flow/v2",
+    "name": "Esempio portabile",
+    "code": "esempio_portabile",
+    "statuses": [
+      {
+        "key": "s0",
+        "name": "Lavorazione",
+        "code": "lavorazione",
+        "type": "Human",
+        "isInitial": true,
+        "allowedTransitions": [
+          "s1"
+        ],
+        "tasks": [
+          {
+            "type": "Manual",
+            "executionOrder": 0,
+            "isBlocking": true,
+            "config": {
+              "instructions": "Verificare il caso sintetico.",
+              "expectedOutput": "Verifica completata."
+            }
+          }
+        ]
+      },
+      {
+        "key": "s1",
+        "name": "Completata",
+        "code": "completata",
+        "type": "Human",
+        "isFinal": true,
+        "tasks": []
+      }
+    ]
+  }
+}

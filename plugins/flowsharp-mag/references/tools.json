@@ -1,0 +1,245 @@
+{
+  "generatedFrom": "TOOL_CATALOG",
+  "tools": [
+    {
+      "name": "advance_initiative",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "bb0fa1dc6812b955bb504f7a60a85839f2aa2d914b2a647a2a3ab96245686c87"
+    },
+    {
+      "name": "ai_generate_flow",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "c5af51f0c1aa42c3ad35d1928e32e00f191eb7e178776b7bf1d0aaad6454fad8"
+    },
+    {
+      "name": "apply_flow_design",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "11f3407ce45554c7e17e2f9b151c624b87fc94d51b8adb77f3bfcfab2e261d97"
+    },
+    {
+      "name": "create_flow",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "3c6c6231d80042cc0f4e4b6599d3bff1c75bcfbc447996ab604dd7a56308cf72"
+    },
+    {
+      "name": "create_flow_kpi",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "3062b74cb4cd8dc5570bed4a4c10102c993f7ee94d8ee6a4e0edc68a8871ae38"
+    },
+    {
+      "name": "create_initiative",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "efd463a458e8fbe6433abd5d1170c00978235783972c6540076b314590040d28"
+    },
+    {
+      "name": "create_item",
+      "minRole": "Operator",
+      "readOnly": false,
+      "sha256": "bf1a29409d7adc7db5d1baf8c9e53f5e2c6561cb6c911de6796fee15517ea625"
+    },
+    {
+      "name": "create_library_folder",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "a527c12aa40b09390dcd71a5ff2c066a6c17985134f6d8557a7818c01eefa49f"
+    },
+    {
+      "name": "force_transition",
+      "minRole": "Admin",
+      "readOnly": false,
+      "sha256": "b38c3703b678f40b5cff2d341d9035273acd9d38b9149754fbb416fc0d94a5cb"
+    },
+    {
+      "name": "freeze_process_baseline",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "8398d9569cc07bbc165067fd1997499603d68132be7024c28687df2db3dcc434"
+    },
+    {
+      "name": "get_analytics",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "a612ebbd4f2913def5c533024dd3e0b4bc8c1e3295246021074cffd576f81397"
+    },
+    {
+      "name": "get_design_capabilities",
+      "minRole": "FlowDesigner",
+      "readOnly": true,
+      "sha256": "7a3ef635161f772dbb3508cae2449755c4d4de216a390f161657403c927a9286"
+    },
+    {
+      "name": "get_document_text",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "4127d1fdae7649689dd081100dc116256d19f7261df11a37c2d8a963d3d5ff39"
+    },
+    {
+      "name": "get_flow",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "f05d8fc3dfc089b569b7d8e91c7e9b21540836135c3bff35c7d47a070f31e717"
+    },
+    {
+      "name": "get_flow_kpi_context",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "e68c3c709c1a4e3da5c313b27f90d658f7585f80fea37ac479ced30ee9264261"
+    },
+    {
+      "name": "get_flow_kpi_values",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "d0ccff8235837dbed49d98bb2c86d317e4b2697aa1844b15c60c538a2f1af8dc"
+    },
+    {
+      "name": "get_initiative",
+      "minRole": "FlowDesigner",
+      "readOnly": true,
+      "sha256": "13c9eaa2d31cf0dde9718c9cf1d29116bdbb6a96eb2a75779918985ad39ab210"
+    },
+    {
+      "name": "get_item",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "c7a6de0608868786b04402d87670bfd93b1be8c7d07e6a11464231dad7247533"
+    },
+    {
+      "name": "get_knowledge_evidence",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "ea96d8de6cc7083e4052410e4ac021c17de66c5578fbed726f5c51ddc7b40fae"
+    },
+    {
+      "name": "get_organization",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "e5b6a09997094c8544060fe7bde98eaa78bdba7c4c378487489dd7ef7eb6745d"
+    },
+    {
+      "name": "get_process_map_health",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "d36669143d7c2aec8f4e5731eab761f000473ee4d8a5771e19f6e76ee13f295f"
+    },
+    {
+      "name": "get_process_map_saving_report",
+      "minRole": "Admin",
+      "readOnly": true,
+      "sha256": "7654fdda775c7b56349985c980baaa356cb257cf0a1d9c552bc905a2408cd51c"
+    },
+    {
+      "name": "get_saving_challenge_report",
+      "minRole": "Admin",
+      "readOnly": true,
+      "sha256": "fecb1c6d231218c480f09dd6e2aac1ce8febce544b789aea019f8d84e55a0e84"
+    },
+    {
+      "name": "import_process_map",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "9906cefdd3be43d29014c3e6516a3adec261cbcad0eb6be0f4cdf411fd841855"
+    },
+    {
+      "name": "import_solution",
+      "minRole": "Admin",
+      "readOnly": false,
+      "sha256": "b0dd5bdda6c8e4161a382bfac8f70458e8d4de4f0a1122e5f45cebb0dc738d5d"
+    },
+    {
+      "name": "ingest_document",
+      "minRole": "Operator",
+      "readOnly": false,
+      "sha256": "17e780e1b99fd9758dbd08741c98cc390113dc8852b209355fdaf6978d487c6d"
+    },
+    {
+      "name": "list_flow_kpis",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "2945a9f31a835d61c305a8f8a93ae71bf3c227ec8669c81c6474e386465464cd"
+    },
+    {
+      "name": "list_initiatives",
+      "minRole": "FlowDesigner",
+      "readOnly": true,
+      "sha256": "f24b63c4cd1a4f977562a3e5097658209447a04a6cec3b4b485e9d4cfbd4992a"
+    },
+    {
+      "name": "list_library",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "5ef96caf2d538782738385b915e1a502c3c07503d1028d258977e92de7bec761"
+    },
+    {
+      "name": "list_process_baselines",
+      "minRole": "FlowDesigner",
+      "readOnly": true,
+      "sha256": "07303c4b3762a9347675ac0e881663d273ca803fcdfadc83504a682eca085fd0"
+    },
+    {
+      "name": "list_process_maps",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "9e4e13054d86a8f3ba60f801e908b4716355e0db1569c9360098e0c1b24f64f3"
+    },
+    {
+      "name": "list_saving_challenges",
+      "minRole": "Admin",
+      "readOnly": true,
+      "sha256": "5b330dbb40d9ad3701bf52a8a6cee6554c58a50edec4b9974e4ded2460ed9607"
+    },
+    {
+      "name": "propose_process_baseline",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "4d2c88168c5fb31f0859de0ae732d3c9b229affab27ee5c1b0c157de4d26cdd9"
+    },
+    {
+      "name": "publish_flow",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "b1b1428b52195e038a14dc4a1ab0ee4e61a4f734d610de490c3693b77046e362"
+    },
+    {
+      "name": "raise_event",
+      "minRole": "Operator",
+      "readOnly": false,
+      "sha256": "09d97ff286e01ee8ee5cc8ec8a192801803097f3335217bda21248022964cda0"
+    },
+    {
+      "name": "search_company_knowledge",
+      "minRole": "ReadOnly",
+      "readOnly": true,
+      "sha256": "a2d938554770f7941e05f1630f426c321a58181ad666e1795d07867b4b7082c4"
+    },
+    {
+      "name": "transition_item",
+      "minRole": "Operator",
+      "readOnly": false,
+      "sha256": "6e1210e68b1edfb613ebe08a2a3ecf51239987317b3cc2f846312b0f9c8b0d09"
+    },
+    {
+      "name": "update_initiative",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "9066b2dadd5bb10823d09fb66a728c65c514be7cee055fe09b99c89bd30f6f00"
+    },
+    {
+      "name": "upload_library_document",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "79fbd04da4e3ecd0fc2665d05e35e4185e3dde667e5184f13f26664eb8d96997"
+    },
+    {
+      "name": "verify_initiative",
+      "minRole": "FlowDesigner",
+      "readOnly": false,
+      "sha256": "55b8cb0c7afc6dda542c367e3c2297cc507b36f3cf6a374fe6ab161e48e32573"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "flowsharp",
+  "owner": {
+    "name": "BizCom.IT S.r.l."
+  },
+  "description": "Plugin FlowSharp per Claude Code: Designer dei flussi e metodo M.A.G.",
+  "plugins": [
+    {
+      "name": "flowsharp-designer",
+      "source": "./plugins/flowsharp-designer",
+      "description": "Progetta e modifica flussi FlowSharp da un agente compatibile con MCP."
+    },
+    {
+      "name": "flowsharp-mag",
+      "source": "./plugins/flowsharp-mag",
+      "description": "Metodo M.A.G. di FlowSharp: brief, Measure, Automate e Grow.",
+      "dependencies": [
+        "flowsharp-designer"
+      ]
+    }
+  ]
+}

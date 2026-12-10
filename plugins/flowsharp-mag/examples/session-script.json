@@ -1,0 +1,440 @@
+{
+  "project": "mag-studio-esempio-paghe",
+  "date": "2026-11-09",
+  "synthetic": true,
+  "decision": "Bozza",
+  "designerFixture": "plugins/flowsharp-designer/examples/new-flow-rimborso-spese.design.json",
+  "steps": [
+    {
+      "key": "capacita",
+      "tool": "get_design_capabilities",
+      "args": {}
+    },
+    {
+      "key": "organizzazione",
+      "tool": "get_organization",
+      "args": {}
+    },
+    {
+      "key": "libreria",
+      "tool": "list_library",
+      "args": {
+        "scope": "mag_projects",
+        "recursive": true
+      },
+      "designer": true
+    },
+    {
+      "key": "progetto",
+      "tool": "create_library_folder",
+      "args": {
+        "name": "mag-studio-esempio-paghe",
+        "requestId": "mag-esempio-brief-progetto-1"
+      },
+      "designer": true,
+      "record": "cartella",
+      "save": {
+        "projectFolderId": "id"
+      }
+    },
+    {
+      "key": "fonti",
+      "tool": "create_library_folder",
+      "args": {
+        "name": "fonti",
+        "parentId": "$projectFolderId",
+        "requestId": "mag-esempio-brief-fonti-1"
+      },
+      "designer": true,
+      "record": "cartella",
+      "save": {
+        "sourcesFolderId": "id"
+      },
+      "requires": [
+        "projectFolderId"
+      ]
+    },
+    {
+      "key": "brief",
+      "tool": "upload_library_document",
+      "args": {
+        "folderId": "$projectFolderId",
+        "slug": "mag-studio-esempio-paghe-mag-brief",
+        "requestId": "mag-esempio-brief-documento-1"
+      },
+      "designer": true,
+      "file": "mag-brief.md",
+      "record": "documento",
+      "idPath": "documentId",
+      "requires": [
+        "projectFolderId"
+      ]
+    },
+    {
+      "key": "mappa-preview",
+      "tool": "import_process_map",
+      "args": {
+        "document": {
+          "format": "flowsharp.map/v2",
+          "map": {
+            "name": "Processo sintetico paghe",
+            "nodes": [
+              {
+                "id": "n-manuale",
+                "type": "manualProcedure",
+                "label": "Controllo documenti",
+                "positionX": 0,
+                "positionY": 0,
+                "config": {}
+              }
+            ],
+            "edges": []
+          },
+          "flows": {},
+          "lineage": {
+            "mapVersion": 1,
+            "publishStatus": "Published"
+          },
+          "security": {
+            "classification": "confidential",
+            "credentialHandling": "redacted",
+            "credentialRedactions": 0
+          }
+        },
+        "dryRun": true
+      },
+      "designer": true,
+      "once": true
+    },
+    {
+      "key": "mappa",
+      "tool": "import_process_map",
+      "args": {
+        "document": {
+          "format": "flowsharp.map/v2",
+          "map": {
+            "name": "Processo sintetico paghe",
+            "nodes": [
+              {
+                "id": "n-manuale",
+                "type": "manualProcedure",
+                "label": "Controllo documenti",
+                "positionX": 0,
+                "positionY": 0,
+                "config": {}
+              }
+            ],
+            "edges": []
+          },
+          "flows": {},
+          "lineage": {
+            "mapVersion": 1,
+            "publishStatus": "Published"
+          },
+          "security": {
+            "classification": "confidential",
+            "credentialHandling": "redacted",
+            "credentialRedactions": 0
+          }
+        },
+        "dryRun": false,
+        "requestId": "mag-esempio-measure-mappa-1"
+      },
+      "designer": true,
+      "record": "mappa",
+      "save": {
+        "mapId": "id"
+      }
+    },
+    {
+      "key": "salute",
+      "tool": "get_process_map_health",
+      "args": {
+        "mapId": "$mapId"
+      },
+      "requires": [
+        "mapId"
+      ]
+    },
+    {
+      "key": "baseline-list",
+      "tool": "list_process_baselines",
+      "args": {
+        "mapId": "$mapId"
+      },
+      "designer": true,
+      "measure": true,
+      "requires": [
+        "mapId"
+      ]
+    },
+    {
+      "key": "baseline",
+      "tool": "propose_process_baseline",
+      "args": {
+        "mapId": "$mapId",
+        "name": "Prima sintetica",
+        "windowFrom": "2026-10-01",
+        "windowTo": "2026-10-31",
+        "requestId": "mag-esempio-measure-baseline-1"
+      },
+      "designer": true,
+      "measure": true,
+      "record": "baseline",
+      "idPath": "baseline.id",
+      "save": {
+        "baselineId": "baseline.id"
+      },
+      "requires": [
+        "mapId"
+      ]
+    },
+    {
+      "key": "freeze",
+      "tool": "freeze_process_baseline",
+      "args": {
+        "baselineId": "$baselineId",
+        "overrides": []
+      },
+      "designer": true,
+      "measure": true,
+      "once": true,
+      "requires": [
+        "baselineId"
+      ]
+    },
+    {
+      "key": "iniziativa",
+      "tool": "create_initiative",
+      "args": {
+        "origin": "manual",
+        "mapId": "$mapId",
+        "title": "Controllo documenti sintetico",
+        "description": "Decisione sintetica: sola Bozza; criterio tempo per caso corretto e qualità, investimento da confermare, verifica su periodo comparabile.",
+        "requestId": "mag-esempio-measure-iniziativa-1"
+      },
+      "designer": true,
+      "measure": true,
+      "record": "iniziativa",
+      "idPath": "task.id",
+      "save": {
+        "initiativeId": "task.id"
+      },
+      "requires": [
+        "mapId"
+      ]
+    },
+    {
+      "key": "contratto",
+      "tool": "get_design_contract",
+      "args": {
+        "contractVersion": "$contract.contractVersion",
+        "schemaHash": "$contract.schemaHash",
+        "section": "phases",
+        "limit": 5
+      },
+      "designer": true
+    },
+    {
+      "key": "contesto",
+      "tool": "get_design_context",
+      "args": {
+        "types": [
+          "roles",
+          "events",
+          "connectors",
+          "policy"
+        ]
+      },
+      "designer": true
+    },
+    {
+      "key": "validazione",
+      "tool": "validate_flow_design",
+      "args": {
+        "expectedContract": "$contract",
+        "format": "FlowDesignPayload",
+        "document": "$design"
+      },
+      "designer": true,
+      "save": {
+        "publishable": "publishable.ok",
+        "saveable": "saveable.ok"
+      },
+      "once": true
+    },
+    {
+      "key": "anteprima",
+      "tool": "preview_flow_design",
+      "args": {
+        "expectedContract": "$contract",
+        "format": "FlowDesignPayload",
+        "document": "$design"
+      },
+      "designer": true,
+      "once": true,
+      "save": {
+        "planId": "planId",
+        "planHash": "planHash"
+      }
+    },
+    {
+      "key": "bozza",
+      "tool": "apply_flow_design",
+      "args": {
+        "planId": "$planId",
+        "planHash": "$planHash",
+        "requestId": "28600000-0000-4000-8000-000000000001"
+      },
+      "designer": true,
+      "record": "flusso",
+      "idPath": "flowId",
+      "save": {
+        "flowId": "flowId"
+      },
+      "requires": [
+        "planId"
+      ]
+    },
+    {
+      "key": "rilettura-design",
+      "tool": "get_flow_design",
+      "args": {
+        "flowId": "$flowId"
+      },
+      "requires": [
+        "flowId"
+      ]
+    },
+    {
+      "key": "kpi-contesto",
+      "tool": "get_flow_kpi_context",
+      "args": {
+        "flowId": "$flowId"
+      },
+      "requires": [
+        "flowId"
+      ]
+    },
+    {
+      "key": "kpi",
+      "tool": "create_flow_kpi",
+      "args": {
+        "flowId": "$flowId",
+        "key": "riferimento_minuti",
+        "label": "Riferimento stimato minuti per caso",
+        "format": "duration",
+        "requestId": "mag-esempio-automate-kpi-1",
+        "description": "Riferimento sintetico dichiarato di 20 minuti per caso; non è una misura automatica o un risultato ottenuto. La misura runtime richiede configurazione dei campi o KPI Item tramite interfaccia.",
+        "formula": "20"
+      },
+      "designer": true,
+      "record": "kpi",
+      "idPath": "kpi.id",
+      "save": {
+        "kpiId": "kpi.id"
+      },
+      "requires": [
+        "flowId"
+      ]
+    },
+    {
+      "key": "planned",
+      "tool": "advance_initiative",
+      "args": {
+        "initiativeId": "$initiativeId",
+        "to": "planned",
+        "expectedStatusKey": "proposed",
+        "comment": "Piano sintetico concordato"
+      },
+      "designer": true,
+      "once": true,
+      "requires": [
+        "initiativeId"
+      ]
+    },
+    {
+      "key": "in-progress",
+      "tool": "advance_initiative",
+      "args": {
+        "initiativeId": "$initiativeId",
+        "to": "in_progress",
+        "expectedStatusKey": "planned",
+        "comment": "Realizzazione sintetica in Bozza"
+      },
+      "designer": true,
+      "once": true,
+      "requires": [
+        "initiativeId"
+      ]
+    },
+    {
+      "key": "stato-iniziativa",
+      "tool": "get_initiative",
+      "args": {
+        "initiativeId": "$initiativeId"
+      },
+      "requires": [
+        "initiativeId"
+      ]
+    },
+    {
+      "key": "pubblica",
+      "tool": "publish_flow",
+      "args": {
+        "flowId": "$flowId"
+      },
+      "designer": true,
+      "publication": true,
+      "requires": [
+        "flowId"
+      ]
+    },
+    {
+      "key": "caso",
+      "tool": "create_item",
+      "args": {
+        "flowId": "$flowId",
+        "entityRefId": "synthetic-mag-acceptance"
+      },
+      "publication": true,
+      "requires": [
+        "flowId"
+      ]
+    },
+    {
+      "key": "registro",
+      "tool": "upload_library_document",
+      "args": {
+        "folderId": "$projectFolderId",
+        "slug": "mag-studio-esempio-paghe-flowsharp-objects",
+        "requestId": "mag-esempio-consegna-registro-1"
+      },
+      "designer": true,
+      "file": "flowsharp-objects.md",
+      "record": "documento",
+      "idPath": "documentId",
+      "save": {
+        "objectsDocumentId": "documentId"
+      },
+      "requires": [
+        "projectFolderId"
+      ]
+    },
+    {
+      "key": "registro-finale",
+      "tool": "upload_library_document",
+      "args": {
+        "folderId": "$projectFolderId",
+        "documentId": "$objectsDocumentId",
+        "slug": "mag-studio-esempio-paghe-flowsharp-objects",
+        "requestId": "mag-esempio-consegna-registro-2"
+      },
+      "designer": true,
+      "file": "flowsharp-objects.md",
+      "requires": [
+        "objectsDocumentId"
+      ]
+    }
+  ]
+}

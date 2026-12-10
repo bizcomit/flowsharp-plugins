@@ -1,0 +1,5 @@
+# Progetto sintetico — Metodo M.A.G. di FlowSharp
+
+mag-studio-esempio-paghe/ contiene i 14 file compilati per un processo inventato. Nessun dato reale, solo ruoli. Gli id <id> sono segnaposto e non vanno inviati al server. Il copione session-script.json è eseguito da un client scriptato, con riferimenti $variabile risolti dalle risposte e argomenti validati dal catalogo. Il documento di Bozza usa la fixture sintetica del Designer (id nuovi nella prova). Il mandato del copione è solo Bozza: nessuna pubblicazione o pratica. Ogni sessione registra prima le requestId; apply_flow_design usa un UUID stabile come richiede il suo schema.
+
+Verifiche: finto server in memoria e trasporto HTTP MCP reale con storage simulato, senza generazione. Queste prove verificano sequenza e contratti; non dimostrano la qualità di una conversazione generativa. Client commerciali non verificati; la presenza di un connettore remoto non prova che possa inviare l'autenticazione richiesta. La demo con una chiave FlowDesigner e una Operator è a carico di FlowSharp.

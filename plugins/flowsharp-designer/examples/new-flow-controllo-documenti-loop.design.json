@@ -1,0 +1,76 @@
+{
+  "name": "Controllo documenti Loop sintetico",
+  "code": "loop_early_exit",
+  "statuses": [
+    {
+      "id": "20400000-0000-4000-8000-000000004001",
+      "name": "Controllo documenti",
+      "code": "controllo",
+      "type": "Human",
+      "isInitial": true,
+      "isFinal": false,
+      "isLoop": true,
+      "sortOrder": 0,
+      "allowedTransitions": [
+        "20400000-0000-4000-8000-000000004002"
+      ],
+      "loopConfig": {
+        "collection": {
+          "source": "path",
+          "path": "documenti"
+        },
+        "mode": "parallel",
+        "maxConcurrency": 3
+      },
+      "tasks": [
+        {
+          "id": "20400000-0000-4000-8000-000000004011",
+          "executionOrder": 0,
+          "type": "Manual",
+          "description": "Verifica {{iteration.element.codice}}",
+          "code": "verifica",
+          "isBlocking": true,
+          "config": {
+            "instructions": "Controllare il documento sintetico.",
+            "expectedOutput": "Controllo registrato."
+          },
+          "outcomeChoices": [
+            "approvato",
+            "respinto"
+          ]
+        }
+      ],
+      "evals": [
+        {
+          "id": "20400000-0000-4000-8000-000000004021",
+          "targetStatusId": "20400000-0000-4000-8000-000000004002",
+          "priority": 0,
+          "isDefault": false,
+          "duringLoop": true,
+          "evalMode": "json",
+          "condition": {
+            "all": [
+              {
+                "field": "_loops.controllo.summary.elementsByOutcome.verifica.approvato",
+                "operator": "greaterThanOrEqual",
+                "value": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "20400000-0000-4000-8000-000000004002",
+      "name": "Conclusa",
+      "code": "conclusa",
+      "type": "Human",
+      "isInitial": false,
+      "isFinal": true,
+      "sortOrder": 1,
+      "allowedTransitions": [],
+      "tasks": [],
+      "evals": []
+    }
+  ]
+}
