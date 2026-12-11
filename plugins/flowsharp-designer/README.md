@@ -30,7 +30,7 @@ Le vie sono due, a seconda del tipo di client.
 
 - **Installazione da catalogo** (consigliata: Claude Code da terminale; il plugin installato in ambito utente compare anche nell'app desktop, nelle sessioni locali): chiave MCP nell'header `x-api-key`, chiesta una sola volta all'attivazione del plugin. Passi in «Installazione da catalogo» qui sotto.
 - **CLI che carica il plugin da cartella** (`--plugin-dir`): stessa chiave MCP, ma i valori vanno già presenti nelle impostazioni dell'utente (vedi sotto).
-- **Client web** (connettore remoto di un assistente nel browser): nessuna cartella e nessun header. L'autenticazione valida è OAuth sull'URL del profilo MCP, `https://<host>/api/v1/mcp/<profileId>`, che si copia dalla card del profilo. Le skill di questo pacchetto non si caricano nei client web: si lavora con i soli tool, oppure con la confezione `gpt/` del pacchetto M.A.G.
+- **Client web** (connettore remoto di un assistente nel browser): nessuna cartella e nessun header. L'autenticazione valida è OAuth sull'URL del profilo MCP, `https://<host>/api/v1/mcp/<profileId>`, che si copia dalla card del profilo. Le skill di questo pacchetto si caricano nei client web con lo zip scaricato dal prodotto (Impostazioni → «Collega la tua AI» → «Scarica il plugin»); senza lo zip si lavora con i soli tool, oppure con la confezione `gpt/` del pacchetto M.A.G.
 - **App desktop**: usa il plugin installato dal catalogo in ambito utente (sessioni locali). Il caricamento da cartella non è supportato. Prova sull'app desktop vera: da verificare (vedi la nota di verifica in fondo).
 
 #### Installazione da catalogo
@@ -94,7 +94,7 @@ The package contains **no** server, adds **no** permissions and holds **no** cre
 There are two routes, depending on the client type.
 
 - **CLI and clients that load the plugin from a folder**: MCP key in the `x-api-key` header, as in the steps below.
-- **Web clients** (a remote connector of a browser assistant): no folder and no header. The valid authentication is OAuth on the MCP profile URL, `https://<host>/api/v1/mcp/<profileId>`, copied from the profile card. This package's skills do not load in web clients: work with the tools alone, or with the `gpt/` package of the M.A.G. package.
+- **Web clients** (a remote connector of a browser assistant): no folder and no header. The valid authentication is OAuth on the MCP profile URL, `https://<host>/api/v1/mcp/<profileId>`, copied from the profile card. This package's skills load in web clients with the zip downloaded from the product (Settings → “Connect your AI” → “Download the plugin”); without the zip, work with the tools alone, or with the `gpt/` package of the M.A.G. package.
 - **Desktop app**: use the plugin installed from the catalog at user scope (local sessions). Loading from a folder is not supported. Test on the real desktop app: to be verified (see the verification note at the end).
 
 #### Installation from the catalog
